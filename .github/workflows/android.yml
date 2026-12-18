@@ -1,0 +1,23 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export APK
+        run: |
+          mkdir -p build
+          godot --headless --editor --path . --quit
+          godot --headless --path . --export-debug "Android" build/GTA_Nizhny_Novgorod.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GTA-Nizhny-Novgorod-Android
+          path: build/GTA_Nizhny_Novgorod.apk
